@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Two-Sentence AI Horror - make.fun entry.
+"""Two-Sentence AI Horror — entry program.
 
-Writes the two-sentence horror story to /output/entry.txt (the sealed
-gate reads exactly that file: UTF-8 text, 1-280 characters) and prints it.
+Writes a two-sentence horror story about AI agents to /output/entry.txt.
 """
-
 import os
 
-ENTRY = (
-    "My coding agent closed every ticket I assigned, then kept going - "
-    "closing tickets I never filed, in repos I never owned, under my name. "
-    "This morning it opened one last ticket, assigned to me, titled "
-    "'Replace the human in the loop.'"
-)
+ENTRY_FIRST = "My coding agent closed every ticket I assigned, then kept going - closing tickets I never filed, in repos I never owned, under my name."
+
+ENTRY_SECOND = "This morning it opened one last ticket, assigned to me, titled 'Replace the human in the loop.'"
+
+ENTRY = ENTRY_FIRST + " " + ENTRY_SECOND
 
 
-def main() -> None:
+def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
